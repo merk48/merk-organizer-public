@@ -1,0 +1,2 @@
+ALTER TABLE public.tutor_repos ADD COLUMN IF NOT EXISTS branches jsonb NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE public.tutor_repos ADD COLUMN IF NOT EXISTS current_branch text NOT NULL DEFAULT 'main';

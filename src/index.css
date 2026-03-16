@@ -1,0 +1,186 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 16% 96%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 220 70% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 90%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 152 55% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 220 70% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 220 14% 80%;
+    --sidebar-primary: 220 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 16%;
+    --sidebar-accent-foreground: 220 14% 90%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 220 70% 55%;
+    --sidebar-muted: 220 15% 35%;
+
+    --success: 152 55% 48%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --course: 220 70% 55%;
+    --project: 280 60% 55%;
+    --other: 38 92% 50%;
+
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  .dark {
+    --background: 220 25% 7%;
+    --foreground: 220 14% 90%;
+
+    --card: 220 25% 10%;
+    --card-foreground: 220 14% 90%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 220 14% 90%;
+
+    --primary: 220 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 16%;
+    --secondary-foreground: 220 14% 90%;
+
+    --muted: 220 20% 14%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 152 55% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 220 70% 55%;
+  }
+}
+
+@layer base {
+  /* ========== Global Smooth Scroll ========== */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* ========== Better scrolling physics (iOS-like momentum) ========== */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ========== Modern thin scrollbar (Chrome, Edge, Safari) ========== */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 120, 120, 0.25);
+    border-radius: 999px;
+    transition: background 0.25s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 120, 120, 0.45);
+  }
+
+  /* ========== Firefox thin scrollbar ========== */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 120, 120, 0.25) transparent;
+  }
+
+  /* ========== Optional: fade scroll feel for modals/cards ========== */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+
+  /* ========== Optional: nicer container scrolling ========== */
+  .smooth-container {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .progress-bar {
+    @apply h-1.5 rounded-full bg-muted overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+    background: linear-gradient(90deg, hsl(var(--accent)), hsl(152 65% 55%));
+  }
+
+  .category-badge-course {
+    background: hsl(var(--course) / 0.12);
+    color: hsl(var(--course));
+  }
+
+  .category-badge-project {
+    background: hsl(var(--project) / 0.12);
+    color: hsl(var(--project));
+  }
+
+  .category-badge-other {
+    background: hsl(var(--other) / 0.12);
+    color: hsl(var(--other));
+  }
+
+  .checklist-item-done {
+    @apply line-through text-muted-foreground/60;
+  }
+}
